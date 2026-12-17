@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WellSpace - Student Wellness & Support Portal. Wellbeing resources, academic help and support appointments in one place.">
+  <title>WellSpace · Student Wellness &amp; Support Portal</title>
+
+  <!-- Apply the saved theme before the page paints (stops a white flash in dark mode) -->
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        theme = localStorage.getItem("wellspace-theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- =========================================================
+       CARD NAV (expands into navigation cards)
+       ========================================================= -->
+  <header class="card-nav-wrap">
+    <nav class="card-nav" id="cardNav" aria-label="Main navigation">
+      <div class="cn-top">
+        <div class="cn-left">
+          <button class="cn-menu" id="navToggle" aria-expanded="false" aria-controls="navCards" aria-label="Open menu">
+            <span class="burger"><span></span><span></span></span>
+          </button>
+          <span class="cn-section" id="navSection" aria-hidden="true"><span>Home</span></span>
+        </div>
+
+        <a href="#home" class="cn-logo" aria-label="WellSpace home">
+          <i data-icon="waves"></i>
+          <span>WellSpace</span>
+          <span class="live-dot" title="Support team online"></span>
+        </a>
+
+        <div class="cn-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+            <i data-icon="sun" class="i-sun"></i>
+            <i data-icon="moon" class="i-moon"></i>
+          </button>
+          <a href="#appointments" class="cn-cta magnetic">Book a session</a>
+        </div>
+      </div>
+
+      <div class="cn-content" id="navCards" aria-hidden="true">
+        <div class="nav-card nc-1">
+          <div class="nav-card-label">Support</div>
+          <div class="nav-card-links">
+            <a href="#wellbeing"><i data-icon="arrow-up-right"></i>Wellbeing resources</a>
+            <a href="#calm"><i data-icon="arrow-up-right"></i>Calm Corner</a>
+            <a href="#academic"><i data-icon="arrow-up-right"></i>Academic support</a>
+          </div>
+        </div>
+        <div class="nav-card nc-2">
+          <div class="nav-card-label">Appointments</div>
+          <div class="nav-card-links">
+            <a href="#appointments"><i data-icon="arrow-up-right"></i>Book a session</a>
+            <a href="#myRequests"><i data-icon="arrow-up-right"></i>My requests</a>
+          </div>
+        </div>
+        <div class="nav-card nc-3">
+          <div class="nav-card-label">Get help</div>
+          <div class="nav-card-links">
+            <a href="#contact"><i data-icon="arrow-up-right"></i>Contact the team</a>
+            <a href="#faq"><i data-icon="arrow-up-right"></i>FAQs</a>
+            <a href="#urgent"><i data-icon="arrow-up-right"></i>Urgent help</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO / LANDING (FR01)
+         ========================================================= -->
+    <section id="home" class="hero" data-label="Home">
+      <video class="bg-video hero-video" autoplay muted loop playsinline preload="auto"
+             poster="assets/video/hero-poster.jpg" aria-hidden="true">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-bigtext" id="heroBigText" aria-hidden="true">WellSpace</div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-in"><span class="pulse"></span>Student Wellness &amp; Support Portal</p>
+          <h1 class="hero-title">
+            <span class="line"><span class="hero-in">Breathe in.</span></span>
+            <span class="line"><span class="hero-in">Slow down.</span></span>
+            <span class="line"><span class="hero-in gradient-text">Find your calm.</span></span>
+          </h1>
+          <p class="hero-text hero-in">
+            Wellbeing resources, academic help and support appointments in one place,
+            so you always know where to go and who to talk to.
+          </p>
+          <p class="typing-line hero-in">
+            Today you could <span class="typing" id="typing"></span><span class="cursor"></span>
+          </p>
+          <div class="hero-buttons hero-in">
+            <a href="#wellbeing" class="btn btn-primary magnetic">Explore resources <i data-icon="arrow-right"></i></a>
+            <a href="#appointments" class="btn btn-glass magnetic"><i data-icon="calendar-heart"></i> Book an appointment</a>
+          </div>
+        </div>
+
+        <!-- 3D rolodex cube -->
+        <div class="cube-scene hero-in" aria-hidden="true">
+          <div class="cube" id="cube">
+            <figure class="face face-front">
+              <img src="assets/video/hero-poster.jpg" alt="">
+              <figcaption>Breathe</figcaption>
+            </figure>
+            <figure class="face face-bottom">
+              <img src="assets/video/calm-poster.jpg" alt="">
+              <figcaption>Flow</figcaption>
+            </figure>
+            <figure class="face face-back">
+              <img src="https://images.unsplash.com/photo-1514369118554-e20d93546b30?auto=format&fit=crop&w=900&h=900&q=75" alt="" data-fallback-icon="graduation-cap">
+              <figcaption>Grow</figcaption>
+            </figure>
+            <figure class="face face-top">
+              <img src="assets/video/sunset-poster.jpg" alt="">
+              <figcaption>Rest</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <a href="#wellbeing" class="scroll-cue" aria-label="Scroll down">
+        <span>Scroll</span>
+        <i data-icon="chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- Moving ribbon of services -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Counselling</span><i data-icon="sparkle"></i>
+        <span>Peer tutoring</span><i data-icon="sparkle"></i>
+        <span>Mindfulness</span><i data-icon="sparkle"></i>
+        <span>Writing centre</span><i data-icon="sparkle"></i>
+        <span>Financial advice</span><i data-icon="sparkle"></i>
+        <span>Peer support</span><i data-icon="sparkle"></i>
+        <span>Counselling</span><i data-icon="sparkle"></i>
+        <span>Peer tutoring</span><i data-icon="sparkle"></i>
+        <span>Mindfulness</span><i data-icon="sparkle"></i>
+        <span>Writing centre</span><i data-icon="sparkle"></i>
+        <span>Financial advice</span><i data-icon="sparkle"></i>
+        <span>Peer support</span><i data-icon="sparkle"></i>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         WELLBEING RESOURCES - masonry gallery (FR02, FR03)
+         ========================================================= -->
+    <section id="wellbeing" class="section" data-label="Wellbeing">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">01 / Wellbeing</span>
+          <h2 class="split-reveal">Wellbeing resources</h2>
+          <p>Search or filter the support services available to you. Hover a card for details.</p>
+        </div>
+
+        <div class="resource-controls glass">
+          <label class="search-wrap">
+            <i data-icon="search"></i>
+            <input type="search" id="resourceSearch" placeholder="Search e.g. stress, sleep, money..." aria-label="Search resources">
+          </label>
+          <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-category="all"><i data-icon="layout-grid"></i>All</button>
+            <button class="filter-btn" data-category="mental"><i data-icon="brain"></i>Mental health</button>
+            <button class="filter-btn" data-category="physical"><i data-icon="heart-pulse"></i>Physical health</button>
+            <button class="filter-btn" data-category="financial"><i data-icon="wallet"></i>Financial</button>
+            <button class="filter-btn" data-category="social"><i data-icon="users"></i>Social</button>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+
+        <!-- Cards are created by js/resources.js -->
+        <div class="masonry" id="resourceGrid"></div>
+        <p class="no-results" id="noResults" hidden>No resources match your search. Try "stress" or "money".</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CALM CORNER - water ripples + breathing timer (extra)
+         ========================================================= -->
+    <section id="calm" class="calm" data-label="Calm Corner">
+      <video class="bg-video calm-video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/video/calm-poster.jpg" aria-hidden="true">
+        <source src="assets/video/calm.mp4" type="video/mp4">
+      </video>
+      <canvas class="water" id="waterCanvas" aria-hidden="true"></canvas>
+      <div class="calm-overlay"></div>
+
+      <div class="container calm-grid">
+        <div class="calm-copy">
+          <span class="label light">02 / Calm Corner</span>
+          <h2 class="split-reveal">Take a one-minute breathing break</h2>
+          <p>
+            Two rounds of 30 seconds. Breathe in for five seconds as the light rises,
+            and out for five as it fades. The light flickers when it is time for the next round.
+          </p>
+          <ul class="calm-steps">
+            <li><i data-icon="power"></i>Flip the switch on the card to begin</li>
+            <li><i data-icon="wind"></i>In for 5, out for 5</li>
+            <li><i data-icon="mouse-pointer-2"></i>Move your cursor over the water</li>
+          </ul>
+        </div>
+
+        <!-- Luminous breathing card -->
+        <div class="lumen-card" id="lumenCard">
+          <div class="light-layer" aria-hidden="true">
+            <div class="slit"></div>
+            <div class="lumen">
+              <div class="min"></div>
+              <div class="mid"></div>
+              <div class="hi"></div>
+            </div>
+            <div class="darken">
+              <div class="sl"></div>
+              <div class="ll"></div>
+              <div class="slt"></div>
+              <div class="srt"></div>
+            </div>
+          </div>
+
+          <div class="lumen-content">
+            <div class="lumen-top">
+              <span>Round <b id="roundNum">1</b> / 2</span>
+              <span id="breathPhase">Ready</span>
+            </div>
+
+            <!-- Rolling counter (js/calm.js) -->
+            <div class="counter-wrap">
+              <div class="rolling-counter" id="breathCounter" role="timer" aria-label="Seconds remaining"></div>
+              <span class="counter-unit">sec</span>
+            </div>
+
+            <div class="lumen-bottom">
+              <h4 id="breathTitle">Breathing break</h4>
+              <p id="breathHint">Flip the switch to start your first 30 seconds.</p>
+              <button class="toggle" id="breathToggle" role="switch" aria-checked="false" aria-label="Start breathing exercise">
+                <span class="handle"></span>
+                <span class="tip" id="toggleTip">Start</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACADEMIC SUPPORT - pinned horizontal gallery (FR04)
+         ========================================================= -->
+    <section id="academic" class="h-scroll" data-label="Academic">
+      <div class="h-pin">
+        <div class="container h-head">
+          <div>
+            <span class="label">03 / Academic</span>
+            <h2 class="split-reveal">Academic support</h2>
+          </div>
+          <p>Help with your studies, assignments and exams. Keep scrolling to see every service.</p>
+        </div>
+
+        <div class="h-viewport">
+          <div class="h-track" id="hTrack">
+
+            <article class="glow-card">
+              <div class="glow-border"></div><div class="glow-mesh"></div><div class="glow-ring"></div>
+              <div class="glow-inner">
+                <div class="gc-media"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=75" loading="lazy" alt="Two students studying together" data-fallback-icon="users"></div>
+                <div class="gc-body">
+                  <span class="gc-icon"><i data-icon="graduation-cap"></i></span>
+                  <h3>Peer tutoring</h3>
+                  <p>One-to-one sessions with senior students for maths, programming and science modules.</p>
+                  <p class="gc-meta"><i data-icon="clock"></i>Sun - Thu, 10:00 - 16:00 · Library, Room 2</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="glow-card">
+              <div class="glow-border"></div><div class="glow-mesh"></div><div class="glow-ring"></div>
+              <div class="glow-inner">
+                <div class="gc-media"><img src="https://images.unsplash.com/photo-1517971071642-34a2d3ecc9cd?auto=format&fit=crop&w=900&q=75" loading="lazy" alt="Notebook and pen on a desk" data-fallback-icon="pen-line"></div>
+                <div class="gc-body">
+                  <span class="gc-icon"><i data-icon="pen-line"></i></span>
+                  <h3>Academic writing centre</h3>
+                  <p>Feedback on essays and reports, referencing (Harvard / APA 7) and structure.</p>
+                  <p class="gc-meta"><i data-icon="map-pin"></i>Drop-in · Building B, Floor 1</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="glow-card">
+              <div class="glow-border"></div><div class="glow-mesh"></div><div class="glow-ring"></div>
+              <div class="glow-inner">
+                <div class="gc-media"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=75" loading="lazy" alt="Students in a workshop" data-fallback-icon="timer"></div>
+                <div class="gc-body">
+                  <span class="gc-icon"><i data-icon="timer"></i></span>
+                  <h3>Study skills workshops</h3>
+                  <p>Weekly workshops on time management, note-taking and exam preparation.</p>
+                  <p class="gc-meta"><i data-icon="clock"></i>Every Tuesday, 13:00 · Online &amp; on campus</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="glow-card">
+              <div class="glow-border"></div><div class="glow-mesh"></div><div class="glow-ring"></div>
+              <div class="glow-inner">
+                <div class="gc-media"><img src="https://images.unsplash.com/photo-1494809610410-160faaed4de0?auto=format&fit=crop&w=900&q=75" loading="lazy" alt="Library bookshelves" data-fallback-icon="library"></div>
+                <div class="gc-body">
+                  <span class="gc-icon"><i data-icon="library"></i></span>
+                  <h3>Library &amp; IT help desk</h3>
+                  <p>Access e-books, journals and software, and get help with your student account.</p>
+                  <p class="gc-meta"><i data-icon="clock"></i>Open daily, 08:00 - 20:00</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="glow-card">
+              <div class="glow-border"></div><div class="glow-mesh"></div><div class="glow-ring"></div>
+              <div class="glow-inner">
+                <div class="gc-media"><img src="https://images.unsplash.com/photo-1686771416282-3888ddaf249b?auto=format&fit=crop&w=900&q=75" loading="lazy" alt="Student talking to an adviser" data-fallback-icon="briefcase"></div>
+                <div class="gc-body">
+                  <span class="gc-icon"><i data-icon="briefcase"></i></span>
+                  <h3>Career guidance</h3>
+                  <p>CV reviews, internship advice and help planning your next steps after college.</p>
+                  <p class="gc-meta"><i data-icon="calendar"></i>By appointment · Student Services</p>
+                </div>
+              </div>
+            </article>
+
+            <a href="#appointments" class="h-end-card">
+              <span class="label">Not sure where to start?</span>
+              <strong>Book an academic advising session</strong>
+              <span class="h-end-arrow"><i data-icon="arrow-right"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="h-progress"><span id="hProgress"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         APPOINTMENTS - animated stepper form (FR05, FR06)
+         ========================================================= -->
+    <section id="appointments" class="appointments" data-label="Appointments">
+      <video class="bg-video sunset-video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/video/sunset-poster.jpg" aria-hidden="true">
+        <source src="assets/video/sunset.mp4" type="video/mp4">
+      </video>
+      <div class="appt-overlay"></div>
+      <div class="purple-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-head on-media">
+          <span class="label light">04 / Appointments</span>
+          <h2 class="split-reveal">Request an appointment</h2>
+          <p>Three quick steps. The support team will email you to confirm a time.</p>
+        </div>
+
+        <div class="appt-grid">
+          <div class="stepper glass" id="stepper">
+            <!-- Step indicators -->
+            <div class="step-indicators">
+              <button type="button" class="step-dot active" data-go="1" aria-label="Step 1: About you">
+                <span class="num">1</span><i data-icon="check" class="tick"></i>
+              </button>
+              <div class="step-line"><span></span></div>
+              <button type="button" class="step-dot" data-go="2" aria-label="Step 2: Your session">
+                <span class="num">2</span><i data-icon="check" class="tick"></i>
+              </button>
+              <div class="step-line"><span></span></div>
+              <button type="button" class="step-dot" data-go="3" aria-label="Step 3: Review">
+                <span class="num">3</span><i data-icon="check" class="tick"></i>
+              </button>
+            </div>
+            <div class="step-names"><span>You</span><span>Session</span><span>Review</span></div>
+
+            <form id="appointmentForm" class="form" novalidate>
+              <div class="step-viewport" id="stepViewport">
+
+                <div class="step" data-step="1">
+                  <h3>About you</h3>
+                  <div class="form-group">
+                    <label for="studentName">Full name</label>
+                    <div class="input-icon"><i data-icon="user"></i><input type="text" id="studentName" name="studentName" placeholder="e.g. Sara Ahmed" autocomplete="name"></div>
+                    <small class="error" id="studentNameError"></small>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="studentId">Student ID</label>
+                      <div class="input-icon"><i data-icon="id-card"></i><input type="text" id="studentId" name="studentId" placeholder="e.g. S1024"></div>
+                      <small class="error" id="studentIdError"></small>
+                    </div>
+                    <div class="form-group">
+                      <label for="email">Email</label>
+                      <div class="input-icon"><i data-icon="mail"></i><input type="email" id="email" name="email" placeholder="name@student.edu" autocomplete="email"></div>
+                      <small class="error" id="emailError"></small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step" data-step="2" hidden>
+                  <h3>Your session</h3>
+                  <div class="form-group">
+                    <label for="service">Service</label>
+                    <div class="input-icon select"><i data-icon="heart-handshake"></i>
+                      <select id="service" name="service">
+                        <option value="">Select a service</option>
+                        <option>Counselling</option>
+                        <option>Academic Advising</option>
+                        <option>Peer Tutoring</option>
+                        <option>Financial Advice</option>
+                        <option>Career Guidance</option>
+                      </select>
+                    </div>
+                    <small class="error" id="serviceError"></small>
+                  </div>
+                  <div class="form-group">
+                    <label for="date">Preferred date</label>
+                    <div class="input-icon"><i data-icon="calendar"></i><input type="date" id="date" name="date"></div>
+                    <small class="error" id="dateError"></small>
+                  </div>
+                  <div class="form-group">
+                    <label for="message">Anything we should know? (optional)</label>
+                    <textarea id="message" name="message" rows="3" placeholder="Short note for the support team"></textarea>
+                  </div>
+                </div>
+
+                <div class="step" data-step="3" hidden>
+                  <h3>Review your request</h3>
+                  <dl class="review-list" id="reviewList"></dl>
+                  <p class="review-note"><i data-icon="shield-check"></i>Your details are only shared with the support team.</p>
+                </div>
+
+                <div class="step step-done" data-step="4" hidden>
+                  <div class="done-icon"><i data-icon="check"></i></div>
+                  <h3>Request sent</h3>
+                  <p class="form-success" id="formSuccess"></p>
+                  <button type="button" class="btn btn-ghost" id="bookAnother"><i data-icon="rotate-ccw"></i>Book another</button>
+                </div>
+              </div>
+
+              <div class="stepper-footer" id="stepperFooter">
+                <button type="button" class="link-btn" id="stepBack" hidden><i data-icon="arrow-left"></i>Back</button>
+                <button type="button" class="btn btn-primary" id="stepNext">Continue <i data-icon="arrow-right"></i></button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Requests saved in the browser (localStorage) -->
+          <aside class="requests-panel glass" id="myRequests">
+            <h3><i data-icon="inbox"></i>My requests</h3>
+            <ul id="requestList" class="request-list"></ul>
+            <p class="empty-note" id="emptyRequests">You have no appointment requests yet.</p>
+            <button class="btn btn-small" id="clearRequests" hidden><i data-icon="trash-2"></i>Clear all</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT & HELP (FR07)
+         ========================================================= -->
+    <section id="contact" class="section" data-label="Contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">05 / Contact</span>
+          <h2 class="split-reveal">Contact &amp; help</h2>
+          <p>Not sure where to go? Start here.</p>
+        </div>
+
+        <div class="urgent-box" id="urgent">
+          <span class="urgent-icon"><i data-icon="life-buoy"></i></span>
+          <div>
+            <strong>Need urgent help?</strong>
+            If you or someone else is in danger, call your local emergency number straight away.
+            On campus, contact Campus Security at the main reception, available 24/7.
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card glass reveal">
+            <span class="cc-icon"><i data-icon="heart-handshake"></i></span>
+            <h3>Student Wellbeing Team</h3>
+            <p><i data-icon="mail"></i>wellbeing@university.edu</p>
+            <p><i data-icon="map-pin"></i>Building A, Room 104</p>
+          </div>
+          <div class="contact-card glass reveal">
+            <span class="cc-icon"><i data-icon="graduation-cap"></i></span>
+            <h3>Academic Support Office</h3>
+            <p><i data-icon="mail"></i>academic.support@university.edu</p>
+            <p><i data-icon="map-pin"></i>Library, Ground Floor</p>
+          </div>
+          <div class="contact-card glass reveal">
+            <span class="cc-icon"><i data-icon="building-2"></i></span>
+            <h3>Student Services Desk</h3>
+            <p><i data-icon="mail"></i>services@university.edu</p>
+            <p><i data-icon="clock"></i>Sun - Thu, 08:00 - 16:00</p>
+          </div>
+        </div>
+
+        <h3 class="faq-title" id="faq">Frequently asked questions</h3>
+        <div class="faq">
+          <div class="faq-item glass reveal">
+            <button class="faq-question" aria-expanded="false">Is counselling confidential?<i data-icon="plus"></i></button>
+            <div class="faq-answer"><p>Yes. What you share stays with the counselling team, except in rare cases where someone's safety is at risk.</p></div>
+          </div>
+          <div class="faq-item glass reveal">
+            <button class="faq-question" aria-expanded="false">Do I have to pay for support services?<i data-icon="plus"></i></button>
+            <div class="faq-answer"><p>No. All services listed on this portal are free for registered students.</p></div>
+          </div>
+          <div class="faq-item glass reveal">
+            <button class="faq-question" aria-expanded="false">How long until my appointment is confirmed?<i data-icon="plus"></i></button>
+            <div class="faq-answer"><p>The support team usually replies within two working days by email.</p></div>
+          </div>
+          <div class="faq-item glass reveal">
+            <button class="faq-question" aria-expanded="false">Can I get an extension on an assignment?<i data-icon="plus"></i></button>
+            <div class="faq-answer"><p>Speak to the Academic Support Office. They can explain the extension and mitigating circumstances process.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (large editorial style)
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div>
+        <p class="footer-lead">You don't have to figure it out alone.</p>
+        <a href="#appointments" class="btn btn-primary magnetic">Book a session <i data-icon="arrow-right"></i></a>
+      </div>
+      <div class="footer-links">
+        <a href="#wellbeing">Wellbeing</a>
+        <a href="#calm">Calm Corner</a>
+        <a href="#academic">Academic</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-giant" aria-hidden="true"><span>WellSpace</span></div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Student Wellness &amp; Support Portal</p>
+      <p>Front-end prototype · LO4 Part B · Aamina Khan</p>
+    </div>
+  </footer>
+
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top"><i data-icon="arrow-up"></i></a>
+
+  <!-- Libraries (saved locally in js/vendor) -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+
+  <!-- Site scripts -->
+  <script src="js/icons.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/academic.js"></script>
+  <script src="js/water.js"></script>
+  <script src="js/calm.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Original background GIFs (the site uses the MP4 versions in assets/video)
+assets/images/*.gif
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
