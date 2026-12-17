@@ -1,0 +1,10 @@
+PHOTOS
+======
+All 16 photos are already set up. They are free Unsplash photos that load
+straight from Unsplash, so you don't need to save anything here.
+
+Want to use your own photo instead? Save it in this folder (e.g. library.jpg)
+and change that photo's link:
+- Wellbeing photos:  the "image:" lines in js/resources.js
+- Academic photos and the hero cube photo:  the <img src="..."> lines in index.html
+Example:  image: "assets/images/photos/library.jpg"

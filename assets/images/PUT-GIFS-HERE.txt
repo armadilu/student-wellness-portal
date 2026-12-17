@@ -1,0 +1,7 @@
+Your original GIFs (hero.gif, calm.gif, sunset.gif) were converted to small MP4
+videos in assets/video/, and the website uses those instead (about 2 MB in total
+instead of 27 MB).
+
+To change a background: put a new GIF here and convert it to MP4 (for example
+with ezgif.com/gif-to-mp4), then save it in assets/video/ with the same name.
+The GIFs in this folder are ignored by Git (see .gitignore).
