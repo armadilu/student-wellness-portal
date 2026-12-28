@@ -6,6 +6,7 @@
    - The form box smoothly changes height between steps
    - Requests are saved in the browser with localStorage
      and listed under "My requests"
+   - The checks themselves live in validation.js
    Note: this is a front-end prototype, so nothing is sent
    to a real server.
    ========================================================= */
@@ -38,6 +39,10 @@
   // =========================================================
   // Saved requests (localStorage)
   // =========================================================
+  /**
+   * Read the saved requests from localStorage.
+   * @returns {Object[]} The saved requests (empty if none or unreadable).
+   */
   function loadRequests() {
     try {
       return Rules.parseRequests(localStorage.getItem(STORAGE_KEY));
@@ -46,6 +51,10 @@
     }
   }
 
+  /**
+   * Save the list of requests to localStorage.
+   * @param {Object[]} requests - Every request the student has made.
+   */
   function saveRequests(requests) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
@@ -54,6 +63,7 @@
     }
   }
 
+  /** Show the saved requests in the "My requests" list. */
   function renderRequests() {
     const requests = loadRequests();
     requestList.innerHTML = "";
@@ -78,11 +88,20 @@
   // =========================================================
   // Validation
   // =========================================================
+  /**
+   * Show (or clear) the error message under a field.
+   * @param {string} fieldId - The input's id, e.g. "email".
+   * @param {string} message - The error text, or "" to clear it.
+   */
   function showError(fieldId, message) {
     document.getElementById(fieldId + "Error").textContent = message;
     document.getElementById(fieldId).closest(".form-group").classList.toggle("invalid", message !== "");
   }
 
+  /**
+   * Read every field of the form into one object.
+   * @returns {{name: string, studentId: string, email: string, service: string, date: string, message: string}}
+   */
   function readForm() {
     return {
       name: form.studentName.value.trim(),
@@ -94,12 +113,21 @@
     };
   }
 
+  /**
+   * Today's date in the student's own time zone.
+   * @returns {string} "YYYY-MM-DD"
+   */
   function todayString() {
     const d = new Date();
     d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); // local date, not UTC
     return d.toISOString().split("T")[0];
   }
 
+  /**
+   * Check the fields on one step using the rules in validation.js.
+   * @param {number} step - 1 (About you) or 2 (Your session).
+   * @returns {boolean} true if every field on that step is valid.
+   */
   function validateStep(step) {
     const data = readForm();
     const checks = step === 1
@@ -129,12 +157,18 @@
   // =========================================================
   // Review step
   // =========================================================
+  /**
+   * Turn "YYYY-MM-DD" into a friendly date such as "Mon, 4 Jan 2027".
+   * @param {string} value - The date from the form.
+   * @returns {string} The formatted date ("" if empty).
+   */
   function formatDate(value) {
     if (!value) return "";
     const [y, m, d] = value.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   }
 
+  /** Fill the Review step with what the student entered. */
   function fillReview() {
     const data = readForm();
     const rows = [
@@ -161,6 +195,7 @@
   // =========================================================
   // Moving between steps
   // =========================================================
+  /** Update the step dots, lines and the Back / Continue buttons. */
   function updateIndicators() {
     dots.forEach((dot) => {
       const n = Number(dot.dataset.go);
@@ -176,6 +211,10 @@
       : `Continue ${Icons.svg("arrow-right")}`;
   }
 
+  /**
+   * Move to another step with a slide animation (or instantly if motion is reduced).
+   * @param {number} step - 1, 2, 3, or 4 for the "sent" screen.
+   */
   function goTo(step) {
     if (changing || step === currentStep) return;
     const direction = step > currentStep ? 1 : -1;
@@ -230,6 +269,7 @@
     });
   }
 
+  /** Save the request, update "My requests" and show the thank-you message. */
   function submitRequest() {
     const data = readForm();
     const requests = loadRequests();
@@ -245,6 +285,7 @@
     }
   }
 
+  /** Continue button: check the current step, then move on or send. */
   function next() {
     if (changing) return;
     if (currentStep < TOTAL_STEPS) {
@@ -285,8 +326,10 @@
     goTo(1);
   });
 
-  // Stop students picking a past date in the date picker
-  document.getElementById("date").min = todayString();
+  // Limit the date picker to today ... 90 days ahead (same rule as validation.js)
+  const dateInput = document.getElementById("date");
+  dateInput.min = todayString();
+  dateInput.max = Rules.addDays(todayString(), Rules.MAX_DAYS_AHEAD);
 
   updateIndicators();
   renderRequests();

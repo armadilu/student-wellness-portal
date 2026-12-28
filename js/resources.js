@@ -232,6 +232,10 @@ if (motionOK) {
 }
 
 // ---------- Search + category filter ----------
+/**
+ * Show only the resources that match the active category and the search box.
+ * The matching rule itself is matchesResource() in validation.js.
+ */
 function filterResources() {
   const text = searchInput.value;
 
