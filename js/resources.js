@@ -233,13 +233,10 @@ if (motionOK) {
 
 // ---------- Search + category filter ----------
 function filterResources() {
-  const text = searchInput.value.trim().toLowerCase();
+  const text = searchInput.value;
 
   items.forEach((item) => {
-    const r = item.data;
-    const matchesCategory = activeCategory === "all" || r.category === activeCategory;
-    const searchable = `${r.title} ${r.description} ${r.keywords}`.toLowerCase();
-    item.visible = matchesCategory && searchable.includes(text);
+    item.visible = window.WellSpaceRules.matchesResource(item.data, activeCategory, text);
   });
 
   layout(true);

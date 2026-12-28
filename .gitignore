@@ -5,3 +5,9 @@ assets/images/*.gif
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Packages installed by npm install
+node_modules/
+
+# Helper folder for the LO5 steps (not part of the project)
+lo5_final_files/

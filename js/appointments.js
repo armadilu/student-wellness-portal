@@ -27,6 +27,7 @@
   const emptyRequests = document.getElementById("emptyRequests");
   const clearBtn = document.getElementById("clearRequests");
 
+  const Rules = window.WellSpaceRules;
   const TOTAL_STEPS = 3;
   const STORAGE_KEY = "wellnessRequests";
   const motionOK = typeof gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,9 +40,9 @@
   // =========================================================
   function loadRequests() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      return Rules.parseRequests(localStorage.getItem(STORAGE_KEY));
     } catch (error) {
-      return []; // storage blocked or broken: start with an empty list
+      return []; // storage blocked: start with an empty list
     }
   }
 
@@ -101,52 +102,22 @@
 
   function validateStep(step) {
     const data = readForm();
+    const checks = step === 1
+      ? [
+          ["studentName", Rules.validateName(data.name)],
+          ["studentId", Rules.validateStudentId(data.studentId)],
+          ["email", Rules.validateEmail(data.email)]
+        ]
+      : [
+          ["service", Rules.validateService(data.service)],
+          ["date", Rules.validateDate(data.date, todayString())]
+        ];
+
     let valid = true;
-
-    if (step === 1) {
-      if (data.name === "") {
-        showError("studentName", "Please enter your name.");
-        valid = false;
-      } else if (!/^[A-Za-z\s'-]{2,}$/.test(data.name)) {
-        showError("studentName", "Name should only contain letters.");
-        valid = false;
-      } else {
-        showError("studentName", "");
-      }
-
-      if (!/^S\d{3,}$/i.test(data.studentId)) {
-        showError("studentId", "Use S followed by numbers, e.g. S1024.");
-        valid = false;
-      } else {
-        showError("studentId", "");
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-        showError("email", "Please enter a valid email address.");
-        valid = false;
-      } else {
-        showError("email", "");
-      }
-    }
-
-    if (step === 2) {
-      if (data.service === "") {
-        showError("service", "Please choose a service.");
-        valid = false;
-      } else {
-        showError("service", "");
-      }
-
-      if (data.date === "") {
-        showError("date", "Please choose a date.");
-        valid = false;
-      } else if (data.date < todayString()) {
-        showError("date", "The date cannot be in the past.");
-        valid = false;
-      } else {
-        showError("date", "");
-      }
-    }
+    checks.forEach(([fieldId, message]) => {
+      showError(fieldId, message);
+      if (message !== "") valid = false;
+    });
 
     if (!valid) {
       const firstError = form.querySelector(`.step[data-step="${step}"] .invalid input, .step[data-step="${step}"] .invalid select`);
