@@ -1,0 +1,15 @@
+{
+  "name": "student-wellness-portal",
+  "version": "1.1.0",
+  "description": "WellSpace - Student Wellness & Support Portal (front-end prototype)",
+  "private": true,
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
