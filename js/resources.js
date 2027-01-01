@@ -261,6 +261,16 @@ searchInput.addEventListener("input", () => {
   searchTimer = setTimeout(filterResources, 120);
 });
 
+// Peer review fix: on a phone the keyboard covered the results, so the search
+// felt like it wasn't updating. Pressing Search/Enter now closes the keyboard
+// and scrolls the results into view.
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  filterResources();
+  searchInput.blur();
+  resultCount.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 // ---------- Start ----------
 layout(false);
 
